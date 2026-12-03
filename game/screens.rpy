@@ -338,9 +338,19 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
+    xsize 300
+    padding (22, 10, 22, 10)
+    idle_background Solid("#8c1d24d9")
+    hover_background Solid("#c9343af2")
+    selected_background Solid("#d97724eb")
+    insensitive_background Solid("#3a3a4480")
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    idle_color "#fff8f0"
+    hover_color "#ffffff"
+    selected_color "#ffffff"
+    insensitive_color "#fff8f066"
 
 
 ## Pantalla del menú principal #################################################
@@ -386,7 +396,7 @@ style main_menu_frame:
     xsize 420
     yfill True
 
-    background "gui/overlay/main_menu.png"
+    background Solid("#0b0e14b8")
 
 style main_menu_vbox:
     xalign 1.0
@@ -503,7 +513,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background "gui/overlay/game_menu.png"
+    background Solid("#0b0e14d9")
 
 style game_menu_navigation_frame:
     xsize 420
@@ -1157,7 +1167,7 @@ screen confirm(message, yes_action, no_action):
 
     style_prefix "confirm"
 
-    add "gui/overlay/confirm.png"
+    add Solid("#0b0e14b8")
 
     frame:
 
@@ -1188,7 +1198,7 @@ style confirm_button is gui_medium_button
 style confirm_button_text is gui_medium_button_text
 
 style confirm_frame:
-    background Frame([ "gui/confirm_frame.png", "gui/frame.png"], gui.confirm_frame_borders, tile=gui.frame_tile)
+    background Solid("#141923eb")
     padding gui.confirm_frame_borders.padding
     xalign .5
     yalign .5
@@ -1556,11 +1566,11 @@ style nvl_window:
 
 style main_menu_frame:
     variant "small"
-    background "gui/phone/overlay/main_menu.png"
+    background Solid("#0b0e14b8")
 
 style game_menu_outer_frame:
     variant "small"
-    background "gui/phone/overlay/game_menu.png"
+    background Solid("#0b0e14d9")
 
 style game_menu_navigation_frame:
     variant "small"

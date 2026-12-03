@@ -27,26 +27,26 @@ define config.check_conflicting_properties = True
 
 ## El color de acento usado en toda la interfaz para etiquetar y resaltar el
 ## texto.
-define gui.accent_color = '#003366'
+define gui.accent_color = '#ffb84d'
 
 ## El color usado para un botón de texto cuando no está seleccionado ni tiene el
 ## cursor encima.
-define gui.idle_color = '#707070'
+define gui.idle_color = '#f0ece1'
 
 ## El color 'small' se usa para texto pequeño, que necesita ser más claro/oscuro
 ## para lograr el mismo efecto.
-define gui.idle_small_color = '#606060'
+define gui.idle_small_color = '#d0ccc2'
 
 ## El color usado para botones y barras cuando el cursor está encima.
-define gui.hover_color = '#003366'
+define gui.hover_color = '#ffb84d'
 
 ## El color usado en el botón de texto cuando está seleccionado pero no
 ## enfocado. Un botón está seleccionado si representa la pantalla actual o el
 ## valor actual de un ajuste.
-define gui.selected_color = '#555555'
+define gui.selected_color = '#ff8a3d'
 
 ## El color de los botones de texto que no pueden ser seleccionados.
-define gui.insensitive_color = '#7070707f'
+define gui.insensitive_color = '#f0ece159'
 
 ## Colores de la parte vacía de las barras. No se usan directamente, sino al
 ## regenerar los archivos de imagen de las barras.
@@ -55,7 +55,7 @@ define gui.hover_muted_color = '#99adc1'
 
 ## Colores usados para el texto del diálogo y de las decisiones de menú.
 define gui.text_color = '#404040'
-define gui.interface_text_color = '#404040'
+define gui.interface_text_color = '#eae6df'
 
 
 ## Fuentes y tamaños de fuentes ################################################
@@ -91,7 +91,7 @@ define gui.title_text_size = 75
 ## Menú principal y menús del juego ############################################
 
 ## Imágenes del menú principal y menús del juego.
-define gui.main_menu_background = "gui/main_menu.png"
+define gui.main_menu_background = Movie(play="gui/main-menu.webm", size=(1920, 1080), loop=True)
 define gui.game_menu_background = "gui/game_menu.png"
 
 

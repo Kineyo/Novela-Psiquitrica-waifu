@@ -1,9 +1,8 @@
 # Novela Psiquiátrica Waifu
 
 <p align="center">
-  <img src="assets/Dante.jpg" width="300px" alt="Dante con gorro" />
-  <br />
-  <sub>Fuente: <a href="https://i.pinimg.com/736x/e3/ba/93/e3ba93339c5e2ae119f7e7a79f951e0d.jpg">Pinterest</a></sub>
+  <img src="assets/banner.gif" width="70%" alt="Dante con gorro" />
+  </br>
 </p>
 
 Novela visual desarrollada en **Ren'Py**.
@@ -96,4 +95,4 @@ Si deseas colaborar con escenas, arte, correcciones o mejoras de interfaz:
 
 ## Licencia
 
-Este proyecto se distribuye bajo los términos de la licencia incluida en [LICENSE](LICENSE).
+Este proyecto se distribuye bajo los términos de la licencia incluida en [LICENSE](LICENSE). Todos los personajes de la Saga Devil May Cry pertenecen a CAPCOM bajo sus respectivas licencias; Este proyecto no pretender apropiarse de ellos.

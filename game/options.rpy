@@ -13,7 +13,7 @@
 ##
 ## El _() que rodea la cadena de texto la señala como traducible.
 
-define config.name = _("Novela_Visual")
+define config.name = _("Hospital Psiquiatrico")
 
 
 ## Determina si el título dado más arriba se muestra en el menú principal.
@@ -38,7 +38,7 @@ define gui.about = _p("""
 ## Debe contener solo caracteres ASCII, sin espacios, dos puntos ni puntos y
 ## coma.
 
-define build.name = "Novela_Visual"
+define build.name = "Game"
 
 
 ## Sonidos y música ############################################################
@@ -56,7 +56,7 @@ define config.has_voice = True
 ## o voz, descomenta una línea a continuación y úsala para establecer un sonido
 ## de ejemplo.
 
-# define config.sample_sound = "sample-sound.ogg"
+define config.sample_sound = "sample-sound.ogg"
 # define config.sample_voice = "sample-voice.ogg"
 
 

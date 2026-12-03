@@ -24,7 +24,12 @@
 /dialogue.tab
 /dialogue.txt
 /strings.json
+.vscode/
+game/libs/vscode_renpy_warp_5.1.0_83a75b26.rpe.py
+.renpy-version
 
 
 # Keystore files used for signing Android apps.
 /*.keystore
+/dists/
+
