@@ -1,7 +1,7 @@
-# Novela Psiquiátrica Waifu
+# Expediente Carmesi.
 
 <p align="center">
-  <img src="assets/banner.gif" width="70%" alt="Dante con gorro" />
+  <img src="assets/Banner.jpeg" width="100%" alt="Expediente Carmesi." />
   </br>
 </p>
 
@@ -27,6 +27,8 @@ Actualmente, el repositorio cuenta con un prototipo inicial funcional en `game/s
 
 ## Arquitectura del proyecto
 
+<img src="assets/banner.gif" width="50%" alt="Dante menu" />
+
 El proyecto sigue la estructura estándar de **Ren'Py**:
 
 ```text
@@ -47,7 +49,8 @@ El proyecto sigue la estructura estándar de **Ren'Py**:
 │   ├── tl/                       # Archivos de traducción
 │   ├── saves/                    # Partidas guardadas y datos persistentes locales
 │   └── cache/                    # Caché y bytecode compilado por Ren'Py
-├── LICENSE                       # Licencia del proyecto
+├── LICENSE                       # Licencia GNU GPLv3 (código fuente)
+├── LICENSE-ASSETS.md             # Límites de uso de personajes (CAPCOM) y recursos
 └── README.md                     # Documentación principal
 ```
 
@@ -95,4 +98,9 @@ Si deseas colaborar con escenas, arte, correcciones o mejoras de interfaz:
 
 ## Licencia
 
-Este proyecto se distribuye bajo los términos de la licencia incluida en [LICENSE](LICENSE). Todos los personajes de la Saga Devil May Cry pertenecen a CAPCOM bajo sus respectivas licencias; Este proyecto no pretender apropiarse de ellos.
+Este proyecto separa el licenciamiento del **código fuente** y el de los **personajes/recursos**:
+
+- **Código fuente:** Los scripts propios de Ren'Py (`*.rpy`) se distribuyen bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**, disponible en [LICENSE](LICENSE).
+- **Personajes de *Devil May Cry* y recursos:** Los límites de uso, la exclusión comercial y la reserva de derechos sobre personajes como **Dante** (propiedad de **CAPCOM Co., Ltd.**) están declarados en [LICENSE-ASSETS.md](LICENSE-ASSETS.md).
+
+> *Proyecto hecho por fans, sin fines de lucro. Todos los derechos sobre Dante y *Devil May Cry* pertenecen a CAPCOM Co., Ltd.*
