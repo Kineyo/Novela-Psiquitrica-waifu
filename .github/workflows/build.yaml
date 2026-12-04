@@ -37,13 +37,13 @@ jobs:
 
       - name: Compilar distribuciones (PC y macOS)
         run: |
-          /tmp/renpy-sdk/renpy.sh . distribute --package pc --package mac
+          /tmp/renpy-sdk/renpy.sh /tmp/renpy-sdk/launcher distribute . --package pc --package mac --destination ExpedienteCarmesi-dists
 
       - name: Subir artefactos compilados
         uses: actions/upload-artifact@v4
         with:
           name: ExpedienteCarmesi-0.5.3-builds
-          path: "*-dists/*"
+          path: "ExpedienteCarmesi-dists/*"
           if-no-files-found: error
 
       - name: Publicar Release v0.5.3
@@ -63,7 +63,7 @@ jobs:
 
           if gh release view v0.5.3 >/dev/null 2>&1; then
             gh release edit v0.5.3 --title "Expediente Carmesí v0.5.3" --notes-file /tmp/release_notes.md
-            gh release upload v0.5.3 *-dists/* --clobber
+            gh release upload v0.5.3 ExpedienteCarmesi-dists/* --clobber
           else
-            gh release create v0.5.3 *-dists/* --title "Expediente Carmesí v0.5.3" --notes-file /tmp/release_notes.md
+            gh release create v0.5.3 ExpedienteCarmesi-dists/* --title "Expediente Carmesí v0.5.3" --notes-file /tmp/release_notes.md
           fi
