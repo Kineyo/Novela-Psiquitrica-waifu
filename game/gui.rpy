@@ -27,35 +27,35 @@ define config.check_conflicting_properties = True
 
 ## El color de acento usado en toda la interfaz para etiquetar y resaltar el
 ## texto.
-define gui.accent_color = '#ffb84d'
+define gui.accent_color = '#e04f5f'
 
 ## El color usado para un botón de texto cuando no está seleccionado ni tiene el
 ## cursor encima.
-define gui.idle_color = '#f0ece1'
+define gui.idle_color = '#f2ede6'
 
 ## El color 'small' se usa para texto pequeño, que necesita ser más claro/oscuro
 ## para lograr el mismo efecto.
-define gui.idle_small_color = '#d0ccc2'
+define gui.idle_small_color = '#c8c2ba'
 
 ## El color usado para botones y barras cuando el cursor está encima.
-define gui.hover_color = '#ffb84d'
+define gui.hover_color = '#ff7b89'
 
 ## El color usado en el botón de texto cuando está seleccionado pero no
 ## enfocado. Un botón está seleccionado si representa la pantalla actual o el
 ## valor actual de un ajuste.
-define gui.selected_color = '#ff8a3d'
+define gui.selected_color = '#c9343a'
 
 ## El color de los botones de texto que no pueden ser seleccionados.
-define gui.insensitive_color = '#f0ece159'
+define gui.insensitive_color = '#f2ede659'
 
 ## Colores de la parte vacía de las barras. No se usan directamente, sino al
 ## regenerar los archivos de imagen de las barras.
-define gui.muted_color = '#6684a3'
-define gui.hover_muted_color = '#99adc1'
+define gui.muted_color = '#5a2a33'
+define gui.hover_muted_color = '#8c3b46'
 
 ## Colores usados para el texto del diálogo y de las decisiones de menú.
-define gui.text_color = '#404040'
-define gui.interface_text_color = '#eae6df'
+define gui.text_color = '#2b2b33'
+define gui.interface_text_color = '#f2ede6'
 
 
 ## Fuentes y tamaños de fuentes ################################################

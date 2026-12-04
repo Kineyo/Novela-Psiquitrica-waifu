@@ -70,181 +70,184 @@ label start:
     # ESCENA 1: LA CASA DEL PROTAGONISTA
     # -------------------------------------------------------------------------
     scene bg_casa with fade
+    play music "audio/bgm_casa.ogg" fadein 1.5
     show dante neutral at center with dissolve
 
-    "6:45 AM. El departamento permanece en silencio mientras terminas de abotonar tu bata."
-    d "Primer día oficial. Todavía me sorprende que me contrataran tan rápido a los veinticinco años..."
+    "6:45 AM. La luz fría del amanecer se filtra por las persianas mientras terminas de abotonar la bata blanca sobre tu abrigo carmesí."
+    d "Primer día oficial en el Hospital Psiquiátrico San Judas. Todavía cuesta creer que aprobaran mi ingreso tan rápido..."
 
     show dante pensativo at center
-    d "Todo el mundo en la ciudad habla pestes de ese hospital psiquiátrico. Dicen que los expedientes se pierden y que nadie dura más de un mes."
+    d "En toda la ciudad circulan rumores sobre este lugar: expedientes extraviados, alas clausuradas y médicos que renuncian antes de cumplir el mes."
 
     show dante amable at center
-    d "Pero alguien tiene que escuchar a esas personas. Mantén la calma, sé profesional... y descubre qué pasa ahí dentro."
+    d "Pero detrás de cada expediente hay una persona que nadie quiso escuchar. Mantén la mente fría, sé profesional... y descubre qué se esconde entre esos muros."
 
     # -------------------------------------------------------------------------
     # ESCENA 2: PASILLOS DEL HOSPITAL (PERSONAJES SECUNDARIOS)
     # -------------------------------------------------------------------------
     scene bg_pasillo with fade
+    play music "audio/bgm_pasillo.ogg" fadein 1.5
 
-    "El olor a desinfectante antiguo y humedad impregna los corredores del hospital. Las luces fluorescentes zumban sobre tu cabeza."
+    "El olor a desinfectante antiguo y humedad impregna los corredores. Las lámparas fluorescentes zumban sobre tu cabeza como un enjambre eléctrico."
 
     show dante neutral at left with dissolve
     show nathaly estricta at right with dissolve
 
-    n "Llega puntual, doctor Dante. Eso es al menos un buen comienzo."
-    d "Buenos días, Hermana Nathaly. Gracias por la oportunidad."
+    n "Llega puntual, doctor Dante. Es un alivio comprobar que aún queda algo de disciplina en su generación."
+    d "Buenos días, Hermana Nathaly. Agradezco la confianza para integrarme al equipo."
 
     show nathaly seria at right
-    n "No me agradezca todavía. Este hospital no es un lugar para médicos blandos. Aquí la disciplina y la fe sostienen el orden donde la mente falla."
-    n "Ni bien cruce esa puerta, le serán asignados cinco casos prioritarios. Espérelos en su consultorio."
+    n "No me agradezca todavía. Esta institución no tolera médicos blandos ni curiosidades malsanas. Aquí la fe y el orden sostienen lo que la razón no alcanza."
+    n "En su escritorio aguardan cinco expedientes prioritarios. Evalúelos en su consultorio sin demora."
 
     menu:
         "¿Cómo respondes a la Hermana Nathaly?"
         "Mostrar disposición profesional":
             show dante amable at left
-            d "Entendido, Hermana. Haré mi trabajo con el mayor rigor posible."
+            d "Entendido, Hermana. Cumpliré con el protocolo y atenderé cada caso con rigor."
             show nathaly seria at right
-            n "Eso espero. Dios observa cada decisión que tome aquí."
+            n "Eso espero. La observación constante es la única defensa contra el caos."
         "Preguntar por los rumores del hospital":
             show dante pensativo at left
-            d "He oído que este lugar tiene una reputación... complicada. ¿Hay algo que deba saber?"
+            d "Antes de venir escuché comentarios inquietantes sobre el ala norte... ¿Hay alguna precaución especial que deba tomar?"
             show nathaly desaprobatoria at right
-            n "Los chismes son obra de mentes ociosas. Limítese a sus cinco pacientes y no husmee donde no le corresponde."
+            n "Los murmullos son el refugio de las mentes ociosas. Limítese a sus cinco pacientes y no husmee donde no le corresponde."
 
     hide nathaly with dissolve
 
-    "La directora se aleja con pasos rígidos por el pasillo."
+    "La directora se aleja con pasos medidos y secos que resuenan por todo el corredor."
 
     show gonzales amigable at right with dissolve
-    g "¡Buenos días, doctor! ¿Nuevo por aquí? Soy el Sr. Gonzales, el conserje."
+    g "¡Buenos días, doctor! ¿El nuevo psiquiatra, verdad? Soy el Sr. Gonzales, encargado del mantenimiento."
 
     show dante amable at left
-    d "Mucho gusto, Sr. Gonzales. Soy Dante."
+    d "Mucho gusto, Sr. Gonzales. Soy el Dr. Dante."
 
     show gonzales sonriendo at right
-    g "No le haga mucho caso al tono de la Hermana Nathaly. Llevo años limpiando estos pisos y, créame, he visto de todo."
+    g "No se tome tan a pecho la frialdad de la Hermana Nathaly. Llevo más de veinte años limpiando estos pasillos y, créame, he visto cosas que ningún libro explica."
 
     show gonzales resignado at right
-    g "Aquí siempre hay un poco de caos, pero uno aprende a sonreír y seguir adelante. Si necesita algo, búsqueme."
+    g "Aquí el caos siempre encuentra una rendija, pero uno aprende a sonreír y seguir adelante. Si necesita una llave o un consejo, búsqueme."
 
     hide gonzales with dissolve
 
-    "Justo cuando estás por abrir la puerta de tu consultorio, una figura encorvada pasa murmurando junto a la pared."
+    "Justo cuando posas la mano en el picaporte de tu consultorio, una silueta encorvada se desliza pegada a la pared."
 
     show william extrano at right with dissolve
-    w "Otro traje blanco... ¿También vienes a escuchar lo que dicen las paredes, doctor?"
+    w "Otra bata limpia... Dime, doctor, ¿tú también vienes a escuchar lo que susurran las grietas?"
 
     show dante sorprendido at left
-    d "¿Disculpa? ¿Necesitas ayuda?"
+    d "¿Disculpa? ¿Te encuentras bien? ¿Necesitas que llame a enfermería?"
 
     show william susurrando at right
-    w "Los demás dicen que es psicosis... pero yo sé lo que vive en el ala norte. No te duermas en tu consultorio."
+    w "Ellos lo llaman psicosis para poder dormir tranquilos... pero yo vi lo que respira detrás de la puerta del ala norte. No cierres los ojos en tu consultorio."
 
     show william alterado at right
-    w "¡Jajaja...! Perdón, perdón... ya me llevan, ya me voy."
+    w "¡Jajaja...! Shhh, ya vienen los pasos... ya me voy, ya me voy."
 
     hide william with dissolve
     show dante pensativo at left
-    d "(Ese debe ser William... El expediente mencionaba un ingreso por supuesta posesión, aunque el diagnóstico oficial es psicosis. Qué lugar tan extraño.)"
+    d "(Ese debe ser William... Ingresó por un presunto episodio de posesión, aunque su ficha oficial marca psicosis paranoide. Este lugar respira tensión por todas partes.)"
 
     # -------------------------------------------------------------------------
     # ESCENA 3: EL CONSULTORIO (LAS 5 PACIENTES PRINCIPALES)
     # -------------------------------------------------------------------------
     scene bg_consultorio with fade
+    play music "audio/bgm_consultorio.ogg" fadein 1.5
 
-    "Entras a tu consultorio y encuentras cinco carpetas sobre el escritorio. Uno a uno, comienzas a recibir a tus casos asignados para una primera toma de contacto."
+    "Al entrar en tu consultorio encuentras cinco carpetas alineadas con precisión quirúrgica sobre el escritorio. Una a una, recibes a tus pacientes para una primera evaluación."
 
     # --- Paciente 1: Jude ---
     show dante neutral at left with dissolve
     show jude arrogante at right with dissolve
 
-    "La primera en entrar camina como si fuera la dueña del edificio. Te observa de arriba abajo antes de sentarse."
-    j "Así que tú eres el nuevo psiquiatra. Qué joven. Dime, ¿de verdad crees que tienes la capacidad para analizarme?"
+    "La primera en cruzar la puerta camina como si inspeccionara una propiedad suya. Te evalúa de pies a cabeza antes de tomar asiento."
+    j "Así que tú eres el nuevo psiquiatra. Qué rostro tan joven. Dime, ¿de verdad crees tener el nivel para descifrarme?"
 
     show dante amable at left
-    d "Buenos días, Jude. No vengo a juzgarte, solo a conocerte y empezar a trabajar juntos."
+    d "Buenos días, Jude. No vengo a competir ni a juzgarte; solo quiero escuchar tu versión y empezar a trabajar juntos."
 
     show jude despectiva at right
-    j "Todos dicen lo mismo. Soy superior a la gente que me rodea y por eso me encerraron aquí. No pierdas mi tiempo con preguntas absurdas."
+    j "Todos recitan el mismo guion. Me encerraron porque mi lucidez resulta incómoda para los mediocres. No malgastes mi tiempo con preguntas de manual."
 
     show jude molesta at right
-    j "Volveremos a hablar cuando demuestres que estás a mi altura."
+    j "Volveremos a conversar cuando demuestres que estás a mi altura."
     hide jude with dissolve
 
     # --- Paciente 2: Emma ---
     show emma timida at right with dissolve
 
-    "La siguiente paciente entra casi sin hacer ruido, abrazando las mangas de su suéter."
-    d "Pasa, Emma. Toma asiento, por favor. Estás segura aquí."
+    "La segunda paciente entra casi sin hacer ruido, ocultando las manos dentro de las mangas de su suéter."
+    d "Pasa, Emma. Toma asiento con calma; aquí estás en un espacio seguro."
 
     show emma nerviosa at right
-    e "Lo... lo siento, doctor. No quiero quitarle su tiempo. Sé que probablemente hay casos más importantes que el mío..."
+    e "Lo... lo siento mucho, doctor. No quiero robarle su tiempo. Seguro hay personas mucho más graves esperando afuera..."
 
     show emma triste at right
-    e "A veces siento que ni siquiera debería estar aquí ocupando espacio."
+    e "A veces siento que ni siquiera debería ocupar una silla en este lugar."
 
     show dante amable at left
-    d "Tu historia importa tanto como la de cualquiera, Emma. Iremos a tu ritmo."
+    d "Tu historia importa exactamente igual que la de cualquiera, Emma. Nadie te va a apurar; iremos a tu ritmo."
 
     show emma aliviada at right
-    e "...Gracias, doctor Dante. Eso... se siente un poco mejor."
+    e "...Gracias, doctor Dante. Hacía tiempo que nadie me hablaba sin prisa."
     hide emma with dissolve
 
     # --- Paciente 3: Ruddy ---
     show ruddy tensa at right with dissolve
 
-    "Apenas se cierra la puerta tras Emma, entra Ruddy caminando de un lado a otro sin sentarse."
-    r "¡Genial, otro doctor más! ¿Cuántos van ya este año? ¿Tres? ¿Cuatro?"
+    "Apenas se cierra la puerta tras Emma, Ruddy irrumpe caminando de un extremo al otro sin intención de sentarse."
+    r "¡Estupendo, otro médico nuevo! ¿Cuántos llevamos este año? ¿Tres? ¿Cuatro? ¿Cuánto apuestas a que tampoco aguantas?"
 
     show dante neutral at left
-    d "Hola, Ruddy. Si quieres puedes sentarte para que conversemos más cómodos."
+    d "Hola, Ruddy. Si te sientes más cómoda de pie, no hay problema, aunque podemos hablar más tranquilos si te sientas."
 
     show ruddy impaciente at right
-    r "¡No quiero sentarme! Odio esperar, odio este cuarto y odio que todos me miren como si fuera a explotar en cualquier segundo."
+    r "¡No quiero sentarme! Odio esperar, odio estas paredes blancas y odio que me miren como si fuera una bomba a punto de estallar."
 
     show ruddy enojada at right
-    r "No me des sermones, ¿entendido? Solo dime qué quieres de mí."
+    r "Ahórrate los sermones, ¿entendido? Dime qué quieres sacarme y terminemos con esto."
 
     show dante pensativo at left
-    d "Solo quería presentarme hoy, Ruddy. Mañana hablaremos con más calma."
+    d "Hoy solo quería presentarme y saber qué te molesta de estar aquí, Ruddy. Mañana continuamos."
 
     show ruddy sorprendida at right
-    r "...¿Ya está? Qué raro eres. Bueno, mejor para mí."
+    r "...¿Ya está? Qué tipo tan raro eres. Bueno... supongo que eso lo hace menos insoportable."
     hide ruddy with dissolve
 
     # --- Paciente 4: Lisbeth ---
     show lisbeth neutral at right with dissolve
 
-    "La cuarta paciente es la más joven. Entra en completo silencio y se sienta con las manos juntas sobre el regazo."
+    "La cuarta paciente es la más joven del pabellón. Entra en silencio absoluto y entrelaza las manos sobre el regazo."
     d "Hola, Lisbeth. Bienvenida. ¿Cómo te sientes hoy?"
 
     show lisbeth amable at right
-    li "Estoy muy bien, doctor Dante. Tiene una voz muy tranquila."
+    li "Estoy muy bien, doctor Dante. Su voz es distinta a la de los demás... transmite mucha paz."
 
     show dante amable at left
-    d "Me alegra escucharlo. Si hay algo que quieras contarme hoy, te escucho."
+    d "Me alegra escucharlo. Si hay algo que quieras compartir hoy, tienes toda mi atención."
 
     show lisbeth pensativa at right
     li "..."
 
     show lisbeth inquietante at right
-    li "Todavía no es momento. Pero sé que nos llevaremos muy bien... si usted también guarda nuestros secretos."
+    li "Todavía no es el momento. Pero sé que nos llevaremos muy bien... siempre y cuando usted también sepa guardar secretos."
     hide lisbeth with dissolve
 
     # --- Paciente 5: Lanna ---
     show lanna impredecible at right with dissolve
 
-    "La última paciente entra tarareando una melodía errática, con manchas de pintura seca en los dedos."
-    la "¡Vaya, vaya! Un lienzo en blanco con bata nueva. Dime, doctor, ¿qué color ves cuando me miras?"
+    "La última paciente entra tarareando una melodía irregular, con manchas de pintura seca en los nudillos y las mangas."
+    la "¡Vaya, vaya! Un lienzo en blanco con bata nueva. Dime, doctor, ¿de qué color se tiñe mi mente cuando me miras?"
 
     show dante sorprendido at left
     d "Buenas tardes, Lanna. Soy el Dr. Dante."
 
     show lanna euforica at right
-    la "¡El mundo entero está hecho de trazos rotos, Dante! Intenté pintarlo, intenté olvidarlo con pastillas, pero siempre vuelve..."
+    la "¡El mundo entero está hecho de trazos rotos, Dante! Intenté pintarlo, intenté apagarlo con pastillas, pero las líneas siempre vuelven a sangrar..."
 
     show lanna frustrada at right
-    la "Nadie aquí entiende el arte. ¡Me quitaron mis pinceles!"
+    la "Nadie en este maldito hospital entiende el arte. ¡Me confiscaron mis pinceles!"
 
     show lanna decaida at right
     la "...Perdón. A veces ni yo sé qué estoy diciendo. Nos vemos mañana, doctor."
@@ -254,8 +257,9 @@ label start:
     # CIERRE DEL PRÓLOGO DE PRESENTACIÓN
     # -------------------------------------------------------------------------
     show dante pensativo at center with move
-    d "Cinco pacientes completamente distintas... una directora implacable, un conserje que lo ha visto todo y rumores que no dejan de crecer."
-    d "Mañana comenzarán las sesiones reales. Y algo me dice que este hospital esconde mucho más de lo que figura en los expedientes."
+    d "Cinco pacientes completamente distintas... una directora implacable, un conserje que lo ha visto todo y susurros que no dejan de crecer."
+    d "Mañana comenzarán las sesiones reales. Y algo me dice que este expediente apenas empieza a abrirse."
 
-    "Fin de la introducción de personajes."
+    stop music fadeout 2.0
+    "Fin del prólogo — Expediente Carmesí."
     return

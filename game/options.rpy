@@ -13,7 +13,7 @@
 ##
 ## El _() que rodea la cadena de texto la señala como traducible.
 
-define config.name = _("Hospital Psiquiatrico")
+define config.name = _("Expediente Carmesí")
 
 
 ## Determina si el título dado más arriba se muestra en el menú principal.
@@ -24,13 +24,16 @@ define gui.show_name = True
 
 ## Versión del juego.
 
-define config.version = "1.0"
+define config.version = "0.5.3"
 
 
 ## Texto situado en la pantalla 'Acerca de' del juego. Coloca el texto entre
 ## comillas triples y deja una línea en blanco entre párrafos.
 
 define gui.about = _p("""
+Expediente Carmesí es una novela visual de suspenso psicológico ambientada en un hospital psiquiátrico, protagonizada por el Dr. Dante.
+
+Proyecto hecho por fans sin fines de lucro. Todos los derechos sobre Dante y Devil May Cry pertenecen a CAPCOM Co., Ltd.
 """)
 
 
@@ -38,7 +41,7 @@ define gui.about = _p("""
 ## Debe contener solo caracteres ASCII, sin espacios, dos puntos ni puntos y
 ## coma.
 
-define build.name = "Game"
+define build.name = "ExpedienteCarmesi"
 
 
 ## Sonidos y música ############################################################
@@ -64,7 +67,7 @@ define config.sample_sound = "sample-sound.ogg"
 ## el menú principal. Este archivo seguirá sonando en el juego hasta que sea
 ## detenido o se reproduzca otro archivo.
 
-# define config.main_menu_music = "main-menu-theme.ogg"
+define config.main_menu_music = "audio/bgm_menu.ogg"
 
 
 ## Transiciones ################################################################

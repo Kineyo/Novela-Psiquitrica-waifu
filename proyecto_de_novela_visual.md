@@ -1,4 +1,4 @@
-# Proyecto de Novela Visual
+# Expediente Carmesí — Proyecto de Novela Visual
 
 ## Sinopsis
 
@@ -17,7 +17,7 @@ Además, al terminar una sesión, el jugador podrá explorar ciertos escenarios 
 
 ## Personajes Principales
 
-* **Doctor (Protagonista) - Michael (nombre canon):** Hombre de 25 años, joven y tranquilo, carismático pero profesional.
+* **Doctor (Protagonista) - Dr. Dante:** Hombre de 25 años, joven y tranquilo, carismático pero profesional.
 * **Paciente 1 - Jude:** Mujer de 35 años, soberbia y arrogante.
 * **Paciente 2 - Emma:** Tiene 24 años, es una joven tímida y depresiva.
 * **Paciente 3 - Ruddy:** Tiene 26 años, es compulsiva y temperamental.

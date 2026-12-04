@@ -1,0 +1,69 @@
+name: Compilar Expediente Carmesí (Ren'Py)
+
+on:
+  workflow_dispatch:
+    inputs:
+      renpy_version:
+        description: "Versión del SDK de Ren'Py"
+        required: false
+        default: "8.6.2"
+  push:
+    paths:
+      - ".github/workflows/build.yaml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Descargar Ren'Py SDK
+        env:
+          RENPY_VERSION: ${{ inputs.renpy_version || '8.6.2' }}
+        run: |
+          mkdir -p /tmp/renpy-sdk
+          curl -fL "https://www.renpy.org/dl/${RENPY_VERSION}/renpy-${RENPY_VERSION}-sdk.tar.bz2" -o /tmp/renpy-sdk.tar.bz2
+          tar -xjf /tmp/renpy-sdk.tar.bz2 -C /tmp/renpy-sdk --strip-components=1
+          rm -f /tmp/renpy-sdk.tar.bz2
+
+      - name: Validar scripts con Ren'Py Lint
+        run: |
+          /tmp/renpy-sdk/renpy.sh . lint
+
+      - name: Compilar distribuciones (PC y macOS)
+        run: |
+          /tmp/renpy-sdk/renpy.sh . distribute --package pc --package mac
+
+      - name: Subir artefactos compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExpedienteCarmesi-0.5.3-builds
+          path: "*-dists/*"
+          if-no-files-found: error
+
+      - name: Publicar Release v0.5.3
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cat << 'EOF' > /tmp/release_notes.md
+          ## Expediente Carmesí v0.5.3
+
+          ### Novedades y cambios
+          - **Protagonista actualizado:** reemplazo de sprites por **Dr. Dante** (`600x880` RGBA) y actualización completa de guion y diálogos.
+          - **Nueva música ambiental:** pistas `.ogg` dedicadas para el menú principal, casa del protagonista, pasillo del hospital y consultorio.
+          - **Nueva interfaz y Expedientes:** paleta clínica-carmesí en `gui.rpy` / `screens.rpy` y nueva pantalla de **Expedientes** con ficha clínica, historia y diagnóstico de cada personaje.
+          - **Guion refinado:** diálogos e introducción pulidos para el prólogo del Hospital Psiquiátrico San Judas.
+          - **Repositorio y licencias:** esquema de doble licencia (GNU GPLv3 para código en `LICENSE` y límites de uso de Dante/CAPCOM en `LICENSE-ASSETS.md`), `.gitignore` ampliado y compilación automatizada en GitHub Actions.
+          EOF
+
+          if gh release view v0.5.3 >/dev/null 2>&1; then
+            gh release edit v0.5.3 --title "Expediente Carmesí v0.5.3" --notes-file /tmp/release_notes.md
+            gh release upload v0.5.3 *-dists/* --clobber
+          else
+            gh release create v0.5.3 *-dists/* --title "Expediente Carmesí v0.5.3" --notes-file /tmp/release_notes.md
+          fi

@@ -1,35 +1,31 @@
-# Directories that Ren'Py changes files in.
-/game/saves
-/game/cache
+# Ren'Py archivos compilados y caché
+*.rpyc
+*.rpymc
+*.rpyb
+*.rpy.bak
+game/cache/
+game/saves/
+game/tl/*/common.rpymc
 
-# Compiled script files. These are important for saving, and so should
-# be preserved by developer and build systems after the game has been released.
-/game/**/*.rpyc
-/game/**/*.rpymc
+# Logs y errores de Ren'Py
+log.txt
+traceback.txt
+errors.txt
+image_cache.txt
 
-# Files Ren'Py can generate.
-/game/**/*.bak
-/game/**/*.new
-/game/**/*.old
+# Distribuciones y binarios generados
+dists/
+*-dists/
+*.zip
+*.tar.bz2
 
-# Error, log, and output files.
-/errors.txt
-/files.txt
-/image_cache.txt
-/log.txt
-/save_dump.txt
-/traceback.txt
+# Python
+__pycache__/
+*.py[cod]
+*.wav
 
-# Launcher-generated files.
-/dialogue.tab
-/dialogue.txt
-/strings.json
-.vscode/
-game/libs/vscode_renpy_warp_5.1.0_83a75b26.rpe.py
-.renpy-version
-
-
-# Keystore files used for signing Android apps.
-/*.keystore
-/dists/
-
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*~
+*.tmp

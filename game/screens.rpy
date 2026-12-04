@@ -306,6 +306,8 @@ screen navigation():
 
             textbutton _("Guardar") action ShowMenu("save")
 
+        textbutton _("Expedientes") action ShowMenu("expedientes")
+
         textbutton _("Cargar") action ShowMenu("load")
 
         textbutton _("Ajustes") action ShowMenu("preferences")
@@ -338,19 +340,19 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
-    xsize 300
-    padding (22, 10, 22, 10)
-    idle_background Solid("#8c1d24d9")
-    hover_background Solid("#c9343af2")
-    selected_background Solid("#d97724eb")
-    insensitive_background Solid("#3a3a4480")
+    xsize 320
+    padding (24, 12, 24, 12)
+    idle_background Solid("#5c121ad9")
+    hover_background Solid("#b82835f2")
+    selected_background Solid("#e04f5feb")
+    insensitive_background Solid("#24202880")
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
-    idle_color "#fff8f0"
+    idle_color "#f2ede6"
     hover_color "#ffffff"
     selected_color "#ffffff"
-    insensitive_color "#fff8f066"
+    insensitive_color "#f2ede659"
 
 
 ## Pantalla del menú principal #################################################
@@ -366,9 +368,14 @@ screen main_menu():
 
     add gui.main_menu_background
 
-    ## Este marco vacío oscurece el menú principal.
+    ## Velo oscuro sutil para mejorar el contraste del menú.
+    add Solid("#0c090d73")
+
+    ## Este marco lateral enmarca la navegación con estética clínica carmesí.
     frame:
         style "main_menu_frame"
+
+    add Solid("#b82835e6", xysize=(4, 1080)) xpos 436
 
     ## La sentencia 'use' incluye otra pantalla dentro de esta. El contenido
     ## real del menú principal está en la pantalla de navegación.
@@ -382,7 +389,7 @@ screen main_menu():
             text "[config.name!t]":
                 style "main_menu_title"
 
-            text "[config.version]":
+            text _("Hospital Psiquiátrico San Judas  •  v[config.version]"):
                 style "main_menu_version"
 
 
@@ -393,26 +400,29 @@ style main_menu_title is main_menu_text
 style main_menu_version is main_menu_text
 
 style main_menu_frame:
-    xsize 420
+    xsize 440
     yfill True
-
-    background Solid("#0b0e14b8")
+    background Solid("#110d14d9")
 
 style main_menu_vbox:
     xalign 1.0
-    xoffset -30
+    xoffset -45
     xmaximum 1200
     yalign 1.0
-    yoffset -30
+    yoffset -40
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
 
 style main_menu_title:
     properties gui.text_properties("title")
+    color "#f7f1e8"
+    outlines [(3, "#4a0c14cc", 0, 0)]
 
 style main_menu_version:
     properties gui.text_properties("version")
+    color "#e04f5f"
+    outlines [(2, "#0c090dcc", 0, 0)]
 
 
 ## Pantalla del menú del juego #################################################
