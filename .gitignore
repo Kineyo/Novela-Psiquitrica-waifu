@@ -29,3 +29,7 @@ __pycache__/
 Thumbs.db
 *~
 *.tmp
+game/libs/vscode_renpy_warp_6.0.0_f00bbf6d.rpe.py
+
+# Lore oculto / documentación meta (no subir al repo público)
+lore_oculto/

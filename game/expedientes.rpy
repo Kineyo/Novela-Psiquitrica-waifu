@@ -1,5 +1,5 @@
-## Pantalla de Expedientes Clínicos
-## Muestra la ficha de cada personaje en formato de carpeta clínica.
+## Pantalla de Expedientes Clínicos Dinámicos
+## Reacciona dinámicamente a: acto, bucle, lisbeth_eliminada y emma_consciente.
 
 init python:
     EXPEDIENTES_DATA = [
@@ -10,7 +10,7 @@ init python:
             "rol": "Paciente — Pabellón A",
             "imagen": "images/jude_arrogante.png",
             "origen": "Distrito Alto de Valmont",
-            "historia": "Viene de una familia aristocrática de Valmont. A los 24 años heredó la dirección de una firma privada tras la misteriosa ruina de sus socios, y fue internada por delirios de superioridad extrema, hostilidad hacia el personal y aislamiento agresivo.",
+            "historia": "Viene de una familia aristocrática de Valmont. A los 24 años, tras la muerte de sus padres, heredó la dirección de la firma familiar junto a sus socios Henrik y Marlowe, quienes terminaron traicionándola; fue internada por supuestos delirios de superioridad extrema, hostilidad hacia el personal y aislamiento agresivo.",
             "diagnostico": "Trastorno Narcisista de la Personalidad con rasgos paranoides."
         },
         {
@@ -95,11 +95,98 @@ init python:
         }
     ]
 
+    def get_expedientes_dinamicos(acto_actual=1, bucle_actual=1, lisbeth_elim=False, emma_cons=False):
+        fichas = []
+        for base in EXPEDIENTES_DATA:
+            f = dict(base)
+            f["nota_oculta"] = ""
+            f["corrupto"] = False
+            fid = f["id"]
+
+            if bucle_actual == 2 or lisbeth_elim:
+                if fid == "EXP-04":
+                    f["nombre"] = "{s}Lisbeth{/s} [ARCHIVO ELIMINADO]"
+                    f["edad"] = "?? años"
+                    f["rol"] = "[REGISTRO PURGADO — PABELLÓN C]"
+                    f["imagen"] = "images/lisbeth_inquietante.png"
+                    f["origen"] = "[DATOS CORRUPTOS // SANTA CLARA]"
+                    f["historia"] = "El contenido de este expediente fue sobrescrito tras el colapso del Bucle 1. Solo quedan marcas de borrado y líneas de código rotas."
+                    f["diagnostico"] = "ERROR: Sujeto eliminado del archivo activo."
+                    f["nota_oculta"] = "No vuelvas a buscarla. Ya no puede tocar tus decisiones."
+                    f["corrupto"] = True
+                elif fid == "EXP-02":
+                    f["imagen"] = "images/emma_nerviosa.png" if emma_cons else f["imagen"]
+                    f["rol"] = "Paciente — Pabellón B [CONSCIENCIA ACTIVA]" if emma_cons else f["rol"]
+                    f["historia"] = (
+                        "El incendio en Oakhaven fue provocado para encubrir pruebas vinculadas a San Judas. "
+                        "En este segundo ciclo, Emma recuerda cada palabra del Bucle 1."
+                    )
+                    f["diagnostico"] = "Culpa del sobreviviente // Hiperconsciencia del sistema."
+                    f["nota_oculta"] = (
+                        "\"Ahora yo sostengo el expediente, Dante. Quédate aquí conmigo y nadie volverá a sufrir.\""
+                        if emma_cons else "Algo en su mirada parece recordar cosas que aún no han pasado."
+                    )
+                    f["corrupto"] = bool(emma_cons)
+                elif fid == "EXP-01":
+                    f["historia"] += "\n\n[ANEXO BUCLE 2]: Sus socios en Valmont financiaban el Ala Norte. Siente que ya libró esta batalla antes."
+                    f["nota_oculta"] = "Déjà vu persistente respecto a una cuarta paciente en el Pabellón C."
+                elif fid == "EXP-03":
+                    f["historia"] += "\n\n[ANEXO BUCLE 2]: Rechaza los sedantes con mayor fuerza; pregunta constantemente por 'la chica que falta'."
+                    f["nota_oculta"] = "Sus reflejos reaccionan antes de que ocurran los eventos."
+                elif fid == "EXP-05":
+                    f["imagen"] = "images/lanna_frustrada.png"
+                    f["historia"] += "\n\n[ANEXO BUCLE 2]: Sus lienzos muestran siluetas deformadas y un espacio vacío donde antes pintaba cuatro rostros."
+                    f["nota_oculta"] = "Pinta el contorno exacto de la habitación C-04 vacía."
+                elif fid == "EXP-06":
+                    f["imagen"] = "images/william_alterado.png"
+                    f["diagnostico"] = "Testigo de las costuras entre el Bucle 1 y el Bucle 2."
+                    f["nota_oculta"] = "\"Cambiaron de dueña, doctor... pero la jaula sigue cerrada.\""
+                elif fid == "STAFF-01":
+                    f["nota_oculta"] = "Eres el único que conserva la llave para cerrar ambos bucles."
+
+            elif acto_actual == 2:
+                if fid == "EXP-01":
+                    f["nota_oculta"] = "Nota al margen: El diagnóstico narcisista fue redactado sin firma médica válida."
+                elif fid == "EXP-02":
+                    f["nota_oculta"] = "Nota al margen: El informe policial de Oakhaven fue sellado por orden privada."
+                elif fid == "EXP-03":
+                    f["nota_oculta"] = "Nota al margen: La Hermana Nathaly duplicó su dosis de sedantes esta semana."
+                elif fid == "EXP-04":
+                    f["imagen"] = "images/lisbeth_pensativa.png"
+                    f["diagnostico"] = "Trastorno Disociativo... [LÍNEA TACHADA: Observa directamente al evaluador]."
+                    f["nota_oculta"] = "¿Notas que estás leyendo esto desde el menú, jugador?"
+                    f["corrupto"] = True
+                elif fid == "EXP-05":
+                    f["nota_oculta"] = "Sus bocetos reproducen planos exactos del Ala Norte."
+                elif fid == "EXP-06":
+                    f["imagen"] = "images/william_susurrando.png"
+                    f["nota_oculta"] = "\"Las variables de cariño están siendo alteradas.\""
+
+            elif acto_actual >= 3:
+                f["corrupto"] = True
+                if fid == "EXP-04":
+                    f["imagen"] = "images/lisbeth_inquietante.png"
+                    f["rol"] = "ARQUITECTA DEL ARCHIVO — PABELLÓN C"
+                    f["historia"] = "Santa Clara fue solo el comienzo. Cuando entendí que todo este hospital cabía en unas líneas de texto, decidí quedarme solo contigo."
+                    f["diagnostico"] = "SOLO TÚ Y YO EN EL EXPEDIENTE."
+                    f["nota_oculta"] = "No intentes borrarme."
+                else:
+                    f["diagnostico"] = "{s}" + f["diagnostico"] + "{/s}  [CONTROLADO POR EXP-04]"
+                    f["nota_oculta"] = "Este expediente ya no importa. Vuelve con Lisbeth."
+
+            fichas.append(f)
+        return fichas
+
 default expediente_seleccionado = 0
 
 screen expedientes():
 
     tag menu
+
+    $ lista_expedientes = get_expedientes_dinamicos(acto, bucle, lisbeth_eliminada, emma_consciente)
+    $ idx_seguro = min(expediente_seleccionado, len(lista_expedientes) - 1)
+    $ actual = lista_expedientes[idx_seguro]
+    $ es_modo_corrupto = (bucle == 2 or acto >= 3 or actual["corrupto"])
 
     use game_menu(_("Expedientes")):
 
@@ -110,13 +197,13 @@ screen expedientes():
 
             ## Pestañas laterales de la carpeta clínica
             vbox:
-                xsize 300
+                xsize 310
                 spacing 10
 
-                text _("ARCHIVO CLÍNICO"):
+                text (_("ARCHIVO [[ALTERADO]") if (bucle == 2 or acto >= 3) else _("ARCHIVO CLÍNICO")):
                     size 22
                     bold True
-                    color "#e04f5f"
+                    color ("#ff4d6d" if (bucle == 2 or acto >= 3) else "#e04f5f")
 
                 viewport:
                     ysize 680
@@ -126,26 +213,24 @@ screen expedientes():
                     vbox:
                         spacing 8
 
-                        for idx, ficha in enumerate(EXPEDIENTES_DATA):
+                        for idx, ficha in enumerate(lista_expedientes):
                             textbutton "[ficha['id']] • [ficha['nombre']]":
-                                xsize 275
+                                xsize 285
                                 padding (16, 10)
                                 action SetVariable("expediente_seleccionado", idx)
-                                selected (expediente_seleccionado == idx)
+                                selected (idx_seguro == idx)
                                 idle_background Solid("#2a1e24cc")
                                 hover_background Solid("#8c1d24e6")
                                 selected_background Solid("#c9343af2")
-                                text_size 21
-                                text_color "#f2ede6"
+                                text_size 20
+                                text_color ("#ff99aa" if ficha["corrupto"] else "#f2ede6")
 
             ## Carpeta / Hoja de expediente seleccionado
-            $ actual = EXPEDIENTES_DATA[expediente_seleccionado]
-
             frame:
                 xfill True
                 ysize 730
                 padding (32, 28)
-                background Solid("#f3ebd9f5")
+                background Solid("#e8d5d5f5" if es_modo_corrupto else "#f3ebd9f5")
 
                 hbox:
                     spacing 30
@@ -153,68 +238,86 @@ screen expedientes():
                     yfill True
 
                     ## Información clínica (izquierda)
-                    vbox:
-                        xsize 560
-                        spacing 14
+                    viewport:
+                        xsize 585
+                        yfill True
+                        scrollbars "vertical"
+                        mousewheel True
+                        draggable True
+                        side_spacing 10
 
-                        frame:
-                            xfill True
-                            padding (14, 8)
-                            background Solid("#8c1d24")
-                            text _("EXPEDIENTE CONFIDENCIAL  |  [actual['id']]"):
-                                size 20
+                        vbox:
+                            xsize 555
+                            spacing 12
+
+                            frame:
+                                xfill True
+                                padding (14, 8)
+                                background Solid("#590d16" if es_modo_corrupto else "#8c1d24")
+                                text _("EXPEDIENTE CONFIDENCIAL  |  [actual['id']]"):
+                                    size 20
+                                    bold True
+                                    color "#ffffff"
+
+                            text "[actual['nombre']]":
+                                size 36
                                 bold True
-                                color "#ffffff"
+                                color "#1f1a20"
 
-                        text "[actual['nombre']]":
-                            size 44
-                            bold True
-                            color "#1f1a20"
+                            text "[actual['rol']]  •  [actual['edad']]":
+                                size 21
+                                bold True
+                                color "#7a1c24"
 
-                        text "[actual['rol']]  •  [actual['edad']]":
-                            size 22
-                            bold True
-                            color "#7a1c24"
+                            text _("Procedencia: [actual['origen']]"):
+                                size 20
+                                color "#3d353b"
 
-                        text _("Procedencia: [actual['origen']]"):
-                            size 21
-                            color "#3d353b"
+                            null height 2
 
-                        null height 4
+                            text _("HISTORIAL DE INGRESO"):
+                                size 19
+                                bold True
+                                color "#7a1c24"
 
-                        text _("HISTORIAL DE INGRESO"):
-                            size 20
-                            bold True
-                            color "#7a1c24"
+                            text "[actual['historia']]":
+                                size 20
+                                color "#262226"
+                                line_spacing 4
 
-                        text "[actual['historia']]":
-                            size 22
-                            color "#262226"
-                            line_spacing 4
+                            null height 4
 
-                        null height 6
+                            frame:
+                                xfill True
+                                padding (16, 12)
+                                background Solid("#d9c2c2" if es_modo_corrupto else "#e5d7be")
+                                vbox:
+                                    spacing 6
+                                    text _("DIAGNÓSTICO"):
+                                        size 18
+                                        bold True
+                                        color "#8c1d24"
+                                    text "[actual['diagnostico']]":
+                                        size 20
+                                        bold True
+                                        color "#1f1a20"
 
-                        frame:
-                            xfill True
-                            padding (16, 14)
-                            background Solid("#e5d7be")
-                            vbox:
-                                spacing 6
-                                text _("DIAGNÓSTICO"):
-                                    size 19
-                                    bold True
-                                    color "#8c1d24"
-                                text "[actual['diagnostico']]":
-                                    size 22
-                                    bold True
-                                    color "#1f1a20"
+                            if actual["nota_oculta"]:
+                                frame:
+                                    xfill True
+                                    padding (14, 10)
+                                    background Solid("#2b1218eb")
+                                    text "[actual['nota_oculta']]":
+                                        size 18
+                                        italic True
+                                        color "#ff99aa"
 
                     ## Fotografía / Sprite del personaje (derecha)
                     frame:
                         xfill True
                         yfill True
                         padding (10, 10)
-                        background Solid("#e5d7be")
+                        background Solid("#d9c2c2" if es_modo_corrupto else "#e5d7be")
                         add actual["imagen"]:
                             fit "contain"
                             xalign 0.5

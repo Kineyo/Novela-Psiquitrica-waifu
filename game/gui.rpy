@@ -54,7 +54,7 @@ define gui.muted_color = '#5a2a33'
 define gui.hover_muted_color = '#8c3b46'
 
 ## Colores usados para el texto del diálogo y de las decisiones de menú.
-define gui.text_color = '#2b2b33'
+define gui.text_color = '#f5eff2'
 define gui.interface_text_color = '#f2ede6'
 
 
@@ -111,8 +111,8 @@ define gui.textbox_yalign = 1.0
 ## La posición del nombre del personaje que habla, relativa a la caja de texto.
 ## Puede ser un número entero de píxeles desde la izquierda o la parte superior,
 ## o 0.5 para centrar.
-define gui.name_xpos = 360
-define gui.name_ypos = 0
+define gui.name_xpos = 350
+define gui.name_ypos = 12
 
 ## La alineación horizontal del nombre del personaje. (0.0 es izquierda, 0.5 es
 ## centro, 1.0 es derecha).
@@ -135,11 +135,11 @@ define gui.namebox_tile = False
 ## La posición del diálogo relativa a la caja de texto. Puede ser un número
 ## entero de píxeles desde la izquierda o la parte superior de la caja de texto,
 ## o 0.5 para centrar.
-define gui.dialogue_xpos = 402
-define gui.dialogue_ypos = 75
+define gui.dialogue_xpos = 350
+define gui.dialogue_ypos = 84
 
 ## El ancho máximo del texto del diálogo, en píxeles.
-define gui.dialogue_width = 1116
+define gui.dialogue_width = 1220
 
 ## La alineación horizontal del texto del diálogo. (0.0 es izquierda, 0.5 es
 ## centro, 1.0 es derecha).
@@ -217,9 +217,9 @@ define gui.choice_button_borders = Borders(150, 8, 150, 8)
 define gui.choice_button_text_font = gui.text_font
 define gui.choice_button_text_size = gui.text_size
 define gui.choice_button_text_xalign = 0.5
-define gui.choice_button_text_idle_color = '#707070'
+define gui.choice_button_text_idle_color = '#f5eff2'
 define gui.choice_button_text_hover_color = "#ffffff"
-define gui.choice_button_text_insensitive_color = '#7070707f'
+define gui.choice_button_text_insensitive_color = '#f5eff266'
 
 
 ## Botones de partidas #########################################################
@@ -462,7 +462,7 @@ init python:
         gui.choice_button_width = 1860
         gui.choice_button_text_size = 45
 
-        gui.navigation_spacing = 30
+        gui.navigation_spacing = 12
         gui.pref_button_spacing = 15
 
         gui.history_height = 285

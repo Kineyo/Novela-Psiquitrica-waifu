@@ -100,6 +100,8 @@ screen say(who, what):
     window:
         id "window"
 
+        add Solid("#c98a5baa", ysize=2) yalign 0.0
+
         if who is not None:
 
             window:
@@ -135,7 +137,7 @@ style window:
     yalign gui.textbox_yalign
     ysize gui.textbox_height
 
-    background Image("gui/textbox.png", xalign=0.5, yalign=1.0)
+    background Solid("#12090ee6")
 
 style namebox:
     xpos gui.name_xpos
@@ -144,8 +146,8 @@ style namebox:
     ypos gui.name_ypos
     ysize gui.namebox_height
 
-    background Frame("gui/namebox.png", gui.namebox_borders, tile=gui.namebox_tile, xalign=gui.name_xalign)
-    padding gui.namebox_borders.padding
+    background Solid("#6e1624f2")
+    padding (24, 8, 24, 8)
 
 style say_label:
     properties gui.text_properties("name", accent=True)
@@ -225,9 +227,15 @@ style choice_vbox:
 
 style choice_button is default:
     properties gui.button_properties("choice_button")
+    xsize 980
+    padding (32, 16, 32, 16)
+    idle_background Solid("#1b0d14e6")
+    hover_background Solid("#9e2235f5")
+    insensitive_background Solid("#1b0d1480")
 
 style choice_button_text is default:
     properties gui.text_properties("choice_button")
+    outlines [(1, "#090408aa", 0, 0)]
 
 
 ## Pantalla de menú rápido #####################################################
@@ -258,7 +266,7 @@ screen quick_menu():
 
 ## Este código asegura que la pantalla 'quick_menu' se muestra en el juego,
 ## mientras el jugador no haya escondido explícitamente la interfaz.
-define config.overlay_screens += [ "quick_menu" ]
+define config.overlay_screens += [ "quick_menu", "hud_estado" ]
 
 default quick_menu = True
 
@@ -340,9 +348,9 @@ style navigation_button_text is gui_button_text
 style navigation_button:
     size_group "navigation"
     properties gui.button_properties("navigation_button")
-    xsize 320
-    padding (24, 12, 24, 12)
-    idle_background Solid("#5c121ad9")
+    xsize 340
+    padding (26, 13, 26, 13)
+    idle_background Solid("#2a0e16d9")
     hover_background Solid("#b82835f2")
     selected_background Solid("#e04f5feb")
     insensitive_background Solid("#24202880")
@@ -375,7 +383,7 @@ screen main_menu():
     frame:
         style "main_menu_frame"
 
-    add Solid("#b82835e6", xysize=(4, 1080)) xpos 436
+    add Solid("#c98a5be6", xysize=(3, 1080)) xpos 436
 
     ## La sentencia 'use' incluye otra pantalla dentro de esta. El contenido
     ## real del menú principal está en la pantalla de navegación.
@@ -523,7 +531,7 @@ style game_menu_outer_frame:
     bottom_padding 45
     top_padding 180
 
-    background Solid("#0b0e14d9")
+    background Solid("#12090ee3")
 
 style game_menu_navigation_frame:
     xsize 420
@@ -1493,7 +1501,7 @@ style bubble_what:
     color "#000"
 
 define bubble.frame = Frame("gui/bubble.png", 55, 55, 55, 95)
-define bubble.thoughtframe = Frame("gui/thoughtbubble.png", 55, 55, 55, 55)
+define bubble.thoughtframe = Frame("gui/bubble.png", 55, 55, 55, 55)
 
 define bubble.properties = {
     "bottom_left" : {
@@ -1641,3 +1649,12 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 900
+
+style navigation_button:
+    variant "small"
+    xsize 360
+    padding (20, 8, 20, 8)
+
+style navigation_button_text:
+    variant "small"
+    size 34

@@ -5,6 +5,11 @@
 image bg_casa = Transform("images/bg_casa.png", xysize=(1920, 1080), fit="cover")
 image bg_pasillo = Transform("images/bg_pasillo.png", xysize=(1920, 1080), fit="cover")
 image bg_consultorio = Transform("images/bg_consultorio.png", xysize=(1920, 1080), fit="cover")
+image bg_patio = Transform(("images/bg_patio.png" if renpy.loadable("images/bg_patio.png") else "images/bg_casa.png"), xysize=(1920, 1080), fit="cover")
+image bg_planta_alta = Transform(("images/bg_planta_alta.png" if renpy.loadable("images/bg_planta_alta.png") else "images/bg_pasillo.png"), xysize=(1920, 1080), fit="cover")
+image bg_habitaciones = Transform(("images/bg_habitaciones.png" if renpy.loadable("images/bg_habitaciones.png") else "images/bg_casa.png"), xysize=(1920, 1080), fit="cover")
+image bg_comedor = Transform(("images/bg_comedor.png" if renpy.loadable("images/bg_comedor.png") else "images/bg_casa.png"), xysize=(1920, 1080), fit="cover")
+image bg_ala_norte = Transform(("images/bg_ala_norte.png" if renpy.loadable("images/bg_ala_norte.png") else "images/bg_pasillo.png"), xysize=(1920, 1080), fit="cover", matrixcolor=TintMatrix("#aa3344"))
 
 # Definición de expresiones por tag de personaje (con espacio para que Ren'Py
 # reemplace automáticamente la expresión anterior sin amontonarlas).
@@ -65,6 +70,8 @@ define la = Character("Lanna", color="#e6b800")
 
 # El juego comienza aquí.
 label start:
+    $ asegurar_fecha_base()
+    $ hud_visible = False
 
     # -------------------------------------------------------------------------
     # ESCENA 1: LA CASA DEL PROTAGONISTA
@@ -74,7 +81,7 @@ label start:
     show dante neutral at center with dissolve
 
     "6:45 AM. La luz fría del amanecer se filtra por las persianas mientras terminas de abotonar la bata blanca sobre tu abrigo carmesí."
-    d "Primer día oficial en el Hospital Psiquiátrico San Judas. Todavía cuesta creer que aprobaran mi ingreso tan rápido..."
+    d "Día de inducción en el Hospital Psiquiátrico San Judas. Mañana comenzarán las consultas formales, pero todavía cuesta creer que aprobaran mi ingreso tan rápido..."
 
     show dante pensativo at center
     d "En toda la ciudad circulan rumores sobre este lugar: expedientes extraviados, alas clausuradas y médicos que renuncian antes de cumplir el mes."
@@ -98,7 +105,7 @@ label start:
 
     show nathaly seria at right
     n "No me agradezca todavía. Esta institución no tolera médicos blandos ni curiosidades malsanas. Aquí la fe y el orden sostienen lo que la razón no alcanza."
-    n "En su escritorio aguardan cinco expedientes prioritarios. Evalúelos en su consultorio sin demora."
+    n "En su escritorio aguardan cinco expedientes prioritarios. Preséntese ante sus pacientes en el consultorio sin demora; mañana iniciarán las sesiones formales."
 
     menu:
         "¿Cómo respondes a la Hermana Nathaly?"
@@ -113,6 +120,12 @@ label start:
             show nathaly desaprobatoria at right
             n "Los murmullos son el refugio de las mentes ociosas. Limítese a sus cinco pacientes y no husmee donde no le corresponde."
 
+    show nathaly estricta at right
+    n "Antes de que cruce esa puerta, grábese el reglamento del San Judas: un médico descuidado se convierte en paciente."
+    n "Aliméntese todos los días sin falta, descanse sus horas completas al regresar a casa y mantenga la mente firme ante cualquier delirio que escuche aquí dentro."
+    n "Vigilar su alimentación, su sueño y su cordura no es una sugerencia, doctor Dante. Es la única razón por la que seguirá en pie."
+
+    $ hud_visible = True
     hide nathaly with dissolve
 
     "La directora se aleja con pasos medidos y secos que resuenan por todo el corredor."
@@ -155,7 +168,7 @@ label start:
     scene bg_consultorio with fade
     play music "audio/bgm_consultorio.ogg" fadein 1.5
 
-    "Al entrar en tu consultorio encuentras cinco carpetas alineadas con precisión quirúrgica sobre el escritorio. Una a una, recibes a tus pacientes para una primera evaluación."
+    "Al entrar en tu consultorio encuentras cinco carpetas alineadas con precisión quirúrgica sobre el escritorio. Una a una, recibes a tus pacientes para una breve toma de contacto previa al inicio de las sesiones."
 
     # --- Paciente 1: Jude ---
     show dante neutral at left with dissolve
@@ -262,4 +275,4 @@ label start:
 
     stop music fadeout 2.0
     "Fin del prólogo — Expediente Carmesí."
-    return
+    jump ciclo_principal

@@ -59,7 +59,7 @@ define config.has_voice = True
 ## o voz, descomenta una línea a continuación y úsala para establecer un sonido
 ## de ejemplo.
 
-define config.sample_sound = "sample-sound.ogg"
+# define config.sample_sound = "sample-sound.ogg"
 # define config.sample_voice = "sample-voice.ogg"
 
 
